@@ -56,7 +56,7 @@ final class WC_Wallee_Blocks_Support extends AbstractPaymentMethodType {
 	 */
 	public function get_payment_method_script_handles() {
 		$dependencies = array();
-		$version = '3.4.11';
+		$version = '3.4.12';
 		$asset_file = WooCommerce_Wallee::instance()->plugin_path() . '/assets/js/frontend/blocks/build/index.asset.php';
 
 		if ( file_exists( $asset_file ) ) {

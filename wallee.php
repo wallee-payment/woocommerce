@@ -3,7 +3,7 @@
  * Plugin Name: wallee
  * Plugin URI: https://wordpress.org/plugins/woo-wallee
  * Description: Process WooCommerce payments with wallee.
- * Version: 3.4.11
+ * Version: 3.4.12
  * Author: wallee AG
  * Author URI: https://www.wallee.com
  * Text Domain: woo-wallee
@@ -46,6 +46,7 @@ if ( ! class_exists( 'WooCommerce_Wallee' ) ) {
 		const WALLEE_CK_DISABLE_PENDING_EMAIL = 'wc_wallee_disable_pending_email';
 		const WALLEE_CK_ENABLE_CUSTOM_STATUS_MAPPING = 'wc_wallee_enable_custom_status_mapping';
 		const WALLEE_CK_PENDING_DATA_MIGRATION = 'wc_wallee_pending_data_migration';
+		const WALLEE_CK_GDPR_MODE = 'wc_wallee_gdpr_mode';
 		const WALLEE_UPGRADE_VERSION = '3.1.1'; // Leave this number alone! It was a fix for a problem introduced at this version.
 		const WC_MAXIMUM_VERSION = '11.2.1';
 		const REQUIRED_WC_SUBSCRIPTION_VERSION = '2.5';
@@ -55,7 +56,7 @@ if ( ! class_exists( 'WooCommerce_Wallee' ) ) {
 		 *
 		 * @var string
 		 */
-		private $version = '3.4.11';
+		private $version = '3.4.12';
 
 		/**
 		 * The single instance of the class.
@@ -1314,31 +1315,36 @@ if ( ! class_exists( 'WooCommerce_Wallee' ) ) {
 		 *
 		 * @param mixed $arguments arguments.
 		 * @param mixed $key key.
-		 * @param mixed $value calue.
+		 * @param mixed $value value.
 		 * @return array
 		 */
 		public function modify_form_fields_args( $arguments, $key, $value = null ) { //phpcs:ignore
-			if ( 'billing_company' === $key ) {
-				$arguments['class'][] = 'address-field';
+			$address_field_keys = array(
+				'billing_company',
+				'billing_email',
+				'billing_phone',
+				'billing_first_name',
+				'billing_last_name',
+				'shipping_first_name',
+				'shipping_last_name',
+			);
+
+			if ( ! is_array( $arguments ) || ! in_array( $key, $address_field_keys, true ) ) {
+				return $arguments;
 			}
-			if ( 'billing_email' === $key ) {
-				$arguments['class'][] = 'address-field';
+
+			$classes = isset( $arguments['class'] ) ? $arguments['class'] : array();
+			if ( is_string( $classes ) ) {
+				$classes = preg_split( '/\s+/', $classes, -1, PREG_SPLIT_NO_EMPTY );
+			} elseif ( ! is_array( $classes ) ) {
+				$classes = array();
 			}
-			if ( 'billing_phone' === $key ) {
-				$arguments['class'][] = 'address-field';
+
+			if ( ! in_array( 'address-field', $classes, true ) ) {
+				$classes[] = 'address-field';
 			}
-			if ( 'billing_first_name' === $key ) {
-				$arguments['class'][] = 'address-field';
-			}
-			if ( 'billing_last_name' === $key ) {
-				$arguments['class'][] = 'address-field';
-			}
-			if ( 'shipping_first_name' === $key ) {
-				$arguments['class'][] = 'address-field';
-			}
-			if ( 'shipping_last_name' === $key ) {
-				$arguments['class'][] = 'address-field';
-			}
+
+			$arguments['class'] = $classes;
 
 			return $arguments;
 		}

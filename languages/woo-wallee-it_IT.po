@@ -151,8 +151,9 @@ msgstr "Fattura"
 #: includes/admin/class-wc-wallee-admin-document.php:155
 msgid "Packing Slip"
 msgstr "Foglio di imballaggio"
-
 #: includes/admin/class-wc-wallee-admin-document.php:95
+#: includes/admin/class-wc-wallee-admin-document.php:93
+
 msgid "wallee Documents"
 msgstr "wallee Documenti"
 
@@ -328,40 +329,49 @@ msgstr "Transazione"
 #: includes/admin/class-wc-wallee-admin-transaction.php:116
 msgid "View in wallee"
 msgstr "Vista in wallee"
-
 #: includes/admin/class-wc-wallee-admin-transaction.php:162
+#: includes/admin/class-wc-wallee-admin-settings-page.php:374
+
 msgid "Authorized"
 msgstr "Autorizzato"
-
 #: includes/admin/class-wc-wallee-admin-transaction.php:164
+#: includes/admin/class-wc-wallee-admin-settings-page.php:374
+
 msgid "Completed"
 msgstr "Completato"
-
 #: includes/admin/class-wc-wallee-admin-transaction.php:166
+#: includes/admin/class-wc-wallee-admin-settings-page.php:374
+
 msgid "Confirmed"
 msgstr "Confermato"
-
 #: includes/admin/class-wc-wallee-admin-transaction.php:168
+#: includes/admin/class-wc-wallee-admin-settings-page.php:374
+
 msgid "Decline"
 msgstr "Declino"
-
 #: includes/admin/class-wc-wallee-admin-transaction.php:170
+#: includes/admin/class-wc-wallee-admin-settings-page.php:374
+
 msgid "Failed"
 msgstr "Fallito"
-
 #: includes/admin/class-wc-wallee-admin-transaction.php:172
+#: includes/admin/class-wc-wallee-admin-settings-page.php:374
+
 msgid "Fulfill"
 msgstr "Adempiere"
-
 #: includes/admin/class-wc-wallee-admin-transaction.php:174
+#: includes/admin/class-wc-wallee-admin-settings-page.php:374
+
 msgid "Pending"
 msgstr "In attesa"
-
 #: includes/admin/class-wc-wallee-admin-transaction.php:176
+#: includes/admin/class-wc-wallee-admin-settings-page.php:374
+
 msgid "Processing"
 msgstr "In elaborazione"
-
 #: includes/admin/class-wc-wallee-admin-transaction.php:178
+#: includes/admin/class-wc-wallee-admin-settings-page.php:374
+
 msgid "Voided"
 msgstr "Annullato"
 
@@ -392,8 +402,9 @@ msgstr "Controllare le credenziali e concedere all'utente dell'applicazione i di
 #: includes/admin/class-wc-wallee-admin-settings-page.php:149
 msgid "Sign Up"
 msgstr "Iscriviti"
-
 #: includes/admin/class-wc-wallee-admin-settings-page.php:155
+#: includes/admin/class-wc-wallee-admin-settings-page.php:59
+
 msgid "General Settings"
 msgstr "Impostazioni generali"
 
@@ -654,12 +665,14 @@ msgstr "Ogni cinque minuti"
 #: includes/class-wc-wallee-gateway.php:149
 msgid "Description"
 msgstr "Descrizione"
-
 #: includes/class-wc-wallee-gateway.php:143
+#: includes/class-wc-wallee-zero-gateway.php:36
+
 msgid "Title"
 msgstr "Titolo"
-
 #: includes/class-wc-wallee-gateway.php:137
+#: includes/class-wc-wallee-zero-gateway.php:30
+
 msgid "Enable/Disable"
 msgstr "Abilitazione/Disabilitazione"
 
@@ -671,10 +684,6 @@ msgstr "Installare l'estensione PHP cUrl o assicurarsi che la funzione 'stream_s
 #: includes/admin/class-wc-wallee-admin.php:270
 msgid "Should this product attribute be sent to wallee as line item attribute?"
 msgstr "Deve questo attributo del prodotto essere inviato a wallee come attributo della voce?"
-
-#: includes/admin/class-wc-wallee-admin-document.php:93
-msgid "wallee Documents"
-msgstr "Documenti wallee"
 
 #: includes/admin/class-wc-wallee-admin-transaction.php:43
 msgid "wallee Transaction"
@@ -698,12 +707,14 @@ msgstr "Fattura saldata"
 #: includes/admin/class-wc-wallee-admin-settings-page.php:360
 msgid "Order Status Settings"
 msgstr "Impostazioni dello stato dell'ordine"
-
 #: includes/admin/class-wc-wallee-admin-settings-page.php:363
+#: includes/admin/class-wc-wallee-admin-settings-page.php:397
+
 msgid "Map WooCommerce Order Statuses to Wallee Transaction Statuses to ensure seamless integration and consistent order tracking across both platforms."
 msgstr "Mappa gli stati degli ordini WooCommerce con gli stati delle transazioni Wallee. Questo aiuterà a sincronizzare lo stato degli ordini tra il tuo negozio WooCommerce e Wallee."
-
 #: includes/admin/class-wc-wallee-admin-settings-page.php:379
+#: includes/admin/class-wc-wallee-admin-settings-page.php:418
+
 msgid "Set a custom WooCommerce order status to be applied automatically when a transaction is in the %s state."
 msgstr "Stato in cui entra l'ordine quando la transazione è nello stato %s."
 
@@ -712,48 +723,12 @@ msgid "Create"
 msgstr "Crea"
 
 #: includes/admin/class-wc-wallee-admin-settings-page.php:374
-msgid "Pending"
-msgstr "In sospeso"
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:374
 msgid "Pending payment"
 msgstr "In sospeso"
 
 #: includes/admin/class-wc-wallee-admin-settings-page.php:374
-msgid "Confirmed"
-msgstr "Confermato"
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:374
-msgid "Processing"
-msgstr "In elaborazione"
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:374
-msgid "Failed"
-msgstr "Non riuscito"
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:374
-msgid "Authorized"
-msgstr "Autorizzato"
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:374
-msgid "Completed"
-msgstr "Completato"
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:374
 msgid "On hold"
 msgstr "In attesa"
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:374
-msgid "Fulfill"
-msgstr "Consegna"
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:374
-msgid "Decline"
-msgstr "Rifiuta"
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:374
-msgid "Voided"
-msgstr "Annullato"
 
 #: includes/admin/class-wc-wallee-admin-settings-page.php:374
 msgid "On Hold"
@@ -783,10 +758,6 @@ msgstr "Impossibile eliminare: questo stato è attualmente in uso."
 msgid "Deleted successfully"
 msgstr "Eliminato con successo"
 
-#: includes/admin/class-wc-wallee-admin-settings-page.php:59
-msgid "General Settings"
-msgstr "Impostazioni generali"
-
 #: includes/admin/class-wc-wallee-admin-settings-page.php:60
 msgid "Order Statuses Settings"
 msgstr "Impostazioni degli stati dell'ordine"
@@ -798,14 +769,6 @@ msgstr "Stato dell'ordine"
 #: includes/admin/class-wc-wallee-admin-settings-page.php:61
 msgid "Order Status"
 msgstr "Stati dell'ordine"
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:397
-msgid "Map WooCommerce Order Statuses to Wallee Transaction Statuses to ensure seamless integration and consistent order tracking across both platforms."
-msgstr "Mappa gli stati dell'ordine WooCommerce agli stati della transazione Wallee. Questo aiuterà a sincronizzare lo stato degli ordini tra il tuo negozio WooCommerce e Wallee."
-
-#: includes/admin/class-wc-wallee-admin-settings-page.php:418
-msgid "Set a custom WooCommerce order status to be applied automatically when a transaction is in the %s state."
-msgstr "Stato in cui entra l'ordine quando la transazione è nello stato %s."
 
 #: includes/admin/class-wc-wallee-admin-settings-page.php:453
 msgid "Status key"
@@ -875,17 +838,9 @@ msgstr "Nessun pagamento richiesto"
 msgid "Used when order total is zero."
 msgstr "Utilizzato quando il totale dell’ordine è pari a zero."
 
-#: includes/class-wc-wallee-zero-gateway.php:30
-msgid "Enable/Disable"
-msgstr "Abilita/Disabilita"
-
 #: includes/class-wc-wallee-zero-gateway.php:32
 msgid "Enable No Payment Required Gateway"
 msgstr "Abilita gateway « Nessun pagamento richiesto »"
-
-#: includes/class-wc-wallee-zero-gateway.php:36
-msgid "Title"
-msgstr "Titolo"
 
 #: includes/class-wc-wallee-zero-gateway.php:38
 msgid "This controls the title seen by the customer during checkout."

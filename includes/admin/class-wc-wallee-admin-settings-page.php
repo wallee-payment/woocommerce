@@ -207,7 +207,7 @@ class WC_Wallee_Admin_Settings_Page extends WC_Settings_Page {
 		$settings = array(
 			array(
 				'links' => array(
-					'https://plugin-documentation.wallee.com/wallee-payment/woocommerce/3.4.11/docs/en/documentation.html' => esc_html__( 'Documentation', 'woo-wallee' ),
+					'https://plugin-documentation.wallee.com/wallee-payment/woocommerce/3.4.12/docs/en/documentation.html' => esc_html__( 'Documentation', 'woo-wallee' ),
 					'https://app-wallee.com/user/signup' => esc_html__( 'Sign Up', 'woo-wallee' ),
 				),
 				'type'  => 'wallee_links',
@@ -358,6 +358,26 @@ class WC_Wallee_Admin_Settings_Page extends WC_Settings_Page {
 			array(
 				'type' => 'sectionend',
 				'id' => 'integration_options',
+			),
+
+			array(
+				'title' => esc_html__( 'Privacy Options', 'woo-wallee' ),
+				'type' => 'title',
+				'id' => 'privacy_options',
+			),
+
+			array(
+				'title' => esc_html__( 'GDPR Mode', 'woo-wallee' ),
+				'desc' => esc_html__( 'When enabled: Customer data will not be shared with the wallee platform when fetching available payment methods. Consequently, the shop may display payment methods that the customer cannot select as they are not available for that customer in the wallee platform.', 'woo-wallee' ),
+				'id' => WooCommerce_Wallee::WALLEE_CK_GDPR_MODE,
+				'type' => 'checkbox',
+				'default' => 'no',
+				'css' => 'min-width:300px;',
+			),
+
+			array(
+				'type' => 'sectionend',
+				'id' => 'privacy_options',
 			),
 
 			array(

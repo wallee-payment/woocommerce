@@ -23,7 +23,7 @@
 		</a>
 	</li>
 	<li>
-		<a href="https://github.com/wallee-payment/woocommerce/releases/tag/3.4.11/">
+		<a href="https://github.com/wallee-payment/woocommerce/releases/tag/3.4.12/">
 			Source
 		</a>
 	</li>
@@ -397,7 +397,53 @@ The extension will log various unexpected errors or information which can help i
 <td class="tableblock halign-left valign-top"><p class="tableblock">Device/session ID for fraud prevention during payment. Set/updated by the plugin on the WordPress init hook.</p></td>
 </tr>
 </tbody>
-</table>					</div>
+</table>							<div class="section" id="_gdpr_mode">
+	<div class="section-title">
+		<h2>
+			<span class="title-number">8.1</span>GDPR Mode					</h2>
+	</div>
+	<div class="section-body">
+					<div class="paragraph">
+<p>By default, as soon as a customer reaches checkout, the plugin starts sending the customer&#8217;s
+personal data to wallee (name, email address, phone number, date of birth, gender and
+billing/shipping address) as it becomes available, so that the available payment methods stay
+in sync while the customer is still shopping.</p>
+</div><div class="paragraph">
+<p>If you enable GDPR Mode in the module configuration, this personal data is withheld until the
+customer actually places the order. Before that point, wallee only receives the cart
+contents, currency, shipping method, and the billing/shipping country (needed to determine
+which payment methods are available for that country). The customer&#8217;s full name, email address,
+phone number, date of birth, gender and street address/postal code/city are sent only once, at
+the moment the order is placed.</p>
+</div><div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+GDPR Mode is disabled by default. In a multistore installation it can be enabled
+independently for each store.
+</td>
+</tr>
+</table>
+</div><div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Some payment methods (for example invoice-based or risk-scored methods) may require
+customer data earlier to accept a transaction. With GDPR Mode enabled, such a method may still
+be offered in the checkout but could be rejected only at the final step, once wallee
+actually receives the required data. In that case the customer sees a regular payment error and
+can retry or choose a different payment method.
+</td>
+</tr>
+</table>
+</div>					</div>
+</div>			</div>
 </div>	<div class="chapter" id="_faq">
 	<div class="chapter-title">
 		<h1>
@@ -684,6 +730,13 @@ Search for the plugin wallee and click on <code>update now</code>. To perform th
 		<span class="item-number">8</span>
 		<span class="item-title">GDPR</span>
 			</a>
+        	<ul  class="nav">
+    		    			<li class="nav-level-2">
+	<a href="#_gdpr_mode">
+		<span class="item-number">8.1</span>
+		<span class="item-title">GDPR Mode</span>
+			</a>
+    </li>    		    	</ul>
     </li>					<li class="nav-level-1">
 	<a href="#_faq">
 		<span class="item-number">9</span>
@@ -749,6 +802,7 @@ Search for the plugin wallee and click on <code>update now</code>. To perform th
 				</div>
 					</div>
 
+		<script type="text/javascript" src="assets/jquery.js"></script>
 		<script type="text/javascript" src="assets/scrollspy.js"></script>
 		<script type="text/javascript" src="assets/sticky-kit.js"></script>
 		<script type="text/javascript" src="assets/highlight.js"></script>
