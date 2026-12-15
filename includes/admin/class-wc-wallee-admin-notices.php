@@ -41,6 +41,13 @@ class WC_Wallee_Admin_Notices {
 				'round_subtotal_notices',
 			)
 		);
+		add_action(
+			'admin_notices',
+			array(
+				__CLASS__,
+				'missing_tables_notices',
+			)
+		);
 	}
 
 	/**
@@ -96,7 +103,29 @@ class WC_Wallee_Admin_Notices {
 	 * @return void
 	 */
 	public static function migration_failed_notices() {
+		$migration_error = WC_Wallee_Migration::get_migration_error();
 		require_once WC_WALLEE_ABSPATH . 'views/admin-notices/migration-failed.php';
+	}
+
+	/**
+	 * Notice for required plugin tables that are missing although no migration is pending.
+	 *
+	 * @return void
+	 */
+	public static function missing_tables_notices() {
+		// A failed migration already shows its own notice.
+		if ( null !== WC_Wallee_Migration::get_migration_error() || ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+		try {
+			$missing_tables = WC_Wallee_Migration::get_missing_tables();
+		} catch ( Exception $e ) {
+			return;
+		}
+		if ( empty( $missing_tables ) ) {
+			return;
+		}
+		require_once WC_WALLEE_ABSPATH . 'views/admin-notices/missing-tables.php';
 	}
 
 	/**

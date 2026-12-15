@@ -3,7 +3,7 @@
  * Plugin Name: wallee
  * Plugin URI: https://wordpress.org/plugins/woo-wallee
  * Description: Process WooCommerce payments with wallee.
- * Version: 3.4.12
+ * Version: 3.4.13
  * Author: wallee AG
  * Author URI: https://www.wallee.com
  * Text Domain: woo-wallee
@@ -56,7 +56,7 @@ if ( ! class_exists( 'WooCommerce_Wallee' ) ) {
 		 *
 		 * @var string
 		 */
-		private $version = '3.4.12';
+		private $version = '3.4.13';
 
 		/**
 		 * The single instance of the class.

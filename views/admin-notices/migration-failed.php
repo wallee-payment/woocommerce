@@ -18,5 +18,9 @@ defined( 'ABSPATH' ) || exit;
 
 ?>
 <div class="error notice notice-error">
-	<p><?php esc_html_e( 'There was an issue executing the migration for wallee.', 'woo-wallee' ); ?></p>
+	<p><strong><?php esc_html_e( 'There was an issue executing the database migration for wallee.', 'woo-wallee' ); ?></strong></p>
+	<?php if ( ! empty( $migration_error ) ) : ?>
+		<p><code><?php echo wp_kses( $migration_error, array() ); ?></code></p>
+	<?php endif; ?>
+	<p><?php esc_html_e( 'The migration is retried on every request until it succeeds. Payment methods may not be available until then. Please make sure the database user is allowed to create, alter and rename tables, then reload this page. If the problem persists, contact support and include this message and the WooCommerce logs.', 'woo-wallee' ); ?></p>
 </div>
